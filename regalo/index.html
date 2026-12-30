@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>C’è qualcosa per te</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#A6DACB">
+<!-- Quello che si vede nella chat, uguale per tutti: il codice sta dopo il #, e a chi fa l’anteprima non arriva -->
+<meta property="og:title" content="C’è qualcosa per te">
+<meta property="og:description" content="Guarda che cos’è, e fino a quando è buono.">
+<meta property="og:image" content="https://filippo070593.github.io/savethefood/icona-512.png">
+<!-- Parla solo con il server della dispensa. Le immagini in data: sono i disegni, che da lì non possono eseguire niente -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://rbwxcnaeoyrbakylfska.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../icona-192.png">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="regalo.css">
+<script src="regalo.js" defer data-server="https://rbwxcnaeoyrbakylfska.supabase.co" data-chiave="sb_publishable_BWMadUTi1wMFs2M9xgJrug_QvHQHO41"></script>
+</head>
+<body>
+<main>
+  <p id="da"></p>
+  <div id="tavolo"><img id="disegno" alt="" hidden><i></i><div><h1 id="cosa"></h1><p id="quanto"></p></div></div>
+  <div id="detto" role="status"><h2 id="titolo">Un momento…</h2><p id="riga"></p></div>
+  <form id="chiede" hidden>
+    <label for="nome">Come ti chiami?</label>
+    <input id="nome" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="send" required>
+    <button id="prendo">Lo prendo io</button>
+  </form>
+  <div id="scrive" hidden><p id="messaggio"></p><button id="scrivi" type="button"></button></div>
+  <button id="riprova" type="button" hidden>Riprova</button>
+  <p id="nota"></p>
+</main>
+<noscript>Per vedere che cos’è serve JavaScript.</noscript>
+</body>
+</html>

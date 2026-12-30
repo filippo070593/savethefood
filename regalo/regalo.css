@@ -1,0 +1,39 @@
+@font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+:root{--scuro:#12352E;--piano2:#2F5A50;--vetro:#69B6A4;--rosso:#D8351F;--arancio:#F7A928}
+html{background:#A6DACB;color:var(--scuro);font:600 17px/1.3 Gabarito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{display:flex;flex-direction:column;max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+h1,h2{font-weight:800;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+#da{min-height:26px;margin-top:16px;padding:0 20px;font-size:20px;font-weight:700;text-align:center}
+
+/* Il tavolo dell'app: il disegno, il piano e la tovaglia. Rossa se scade oggi, arancione domani, altrimenti del colore del frigo */
+#tavolo{position:relative;flex:none;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(212px,40vh,310px)}
+#disegno{position:absolute;z-index:1;left:50%;bottom:104px;max-width:58%;height:calc(100% - 122px);transform:translateX(-50%);object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 3px rgba(10,40,35,.3))}
+#tavolo i{height:36px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.34)),var(--vetro);clip-path:polygon(4.5% 0,95.5% 0,100% 100%,0 100%)}
+#tavolo div{--q:rgba(255,255,255,.3);--m:radial-gradient(circle at 50% 0,#000 11.5px,transparent 12px) 0 100%/24.56px 12px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 11.5px) no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;height:96px;padding:0 16px 10px;text-align:center;background:linear-gradient(90deg,var(--q) 50%,transparent 50%) 0 0/34px 34px,linear-gradient(var(--q) 50%,transparent 50%) 0 0/34px 34px,var(--vetro);box-shadow:inset 0 9px 9px -7px rgba(10,40,35,.35);-webkit-mask:var(--m);mask:var(--m)}
+#cosa{font-size:27px;line-height:29px}
+#cosa.lungo{font-size:21px;line-height:23px}
+#quanto{line-height:21px}
+.oggi #tavolo i{background:linear-gradient(#F2826D,#E9604A)}
+.oggi #tavolo div{--q:rgba(255,255,255,.13);background-color:var(--rosso);color:#fff}
+.domani #tavolo i{background:linear-gradient(#FFD07F,#FBBB52)}
+.domani #tavolo div{--q:rgba(255,255,255,.2);background-color:var(--arancio);color:#2B1B00}
+.saltato #disegno{opacity:.45;filter:grayscale(1)}
+
+#detto{display:flex;flex-direction:column;gap:6px;margin:auto 0;padding:14px 20px;text-align:center}
+h2{font-size:25px;line-height:29px}
+#riga{text-wrap:balance}
+#riga:empty,#nota:empty{display:none}
+form,#scrive{display:flex;flex-direction:column;gap:10px;padding:0 16px}
+label{margin-bottom:-5px;font-size:16px}
+input{height:56px;padding:0 15px 1px;border:2px solid var(--vetro);border-radius:16px;background:#fff;color:var(--scuro);font:600 20px Gabarito,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+input:focus{padding:0 14px 1px;border:3px solid var(--scuro);outline:none}
+button{height:64px;padding:0 16px 2px;border:0;border-radius:24px;background:var(--scuro);color:#fff;font:700 24px Gabarito,system-ui,sans-serif;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--scuro);outline-offset:2px}
+button:disabled{opacity:.7;cursor:default}
+#riprova{margin:0 16px}
+#messaggio{padding:13px 16px 14px;border-radius:18px 18px 4px 18px;background:#FFFDF6;box-shadow:0 3px 8px -3px rgba(18,53,46,.4);-webkit-user-select:all;user-select:all}
+#nota{margin-top:12px;padding:0 20px;font-size:15px;line-height:19px;text-align:center;color:var(--piano2);text-wrap:balance}
+noscript{position:fixed;inset:auto 0 40%;text-align:center}
